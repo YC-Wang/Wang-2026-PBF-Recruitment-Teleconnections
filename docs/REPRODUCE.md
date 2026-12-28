@@ -2,7 +2,7 @@
 
 ## Principles
 
-Use the checked environment, approved external snapshots, isolated outputs, and frozen references. Never overwrite archived results. VERIFIED means an execution or numerical consistency check is recorded; PARTIAL means only a limited pathway is validated; BLOCKED means a required input or dependency is unavailable.
+Use the checked environment, approved external snapshots, isolated outputs, and frozen references. Never overwrite archived results. Run commands with fixed output paths only in a disposable checkout of the frozen analysis, not the preserved archival checkout. VERIFIED means an execution or numerical consistency check is recorded; PARTIAL means only a limited pathway is validated; BLOCKED means a required input or dependency is unavailable.
 
 ## Environment
 
@@ -22,6 +22,8 @@ The evaluation and fitting pathways require approved external recruitment, fold 
 
 ## Figures
 
+The following scripts write to fixed paths in the checkout. Use a disposable checkout only:
+
     python scripts/improve_supplementary_prediction_intervals.py
     python scripts/plot_figure_R1_GAM_EDF_archived.py
 
@@ -29,11 +31,21 @@ The evaluation and fitting pathways require approved external recruitment, fold 
 
 The retained experiment uses 500 mean-preserving lognormal recruitment realizations, seed `20261102`, and year-specific ISC period-average CVs: 0.21 for 1981–1993, 0.08 for 1994–2016, and 0.325 for 2017–2020.
 
+The archived active realization input is `data/raw/Y_sim_500_samples.csv`. To regenerate the input in a disposable checkout, supply the approved external `data/raw/observed_recruitment_1981_2020.csv` (columns `year,recruitment`) and run:
+
     python scripts/reconstruct_recruitment_cv_lognormal.py
+
+This writes to the fixed `results/observational/recruitment_uncertainty/cv_lognormal_sampling/` directory, not the active realization input. Compare its hash/format with the archived active file rather than replacing that file.
 
 The approved final prediction, Figure R2, and Table S2.1 products are under `results/observational/recruitment_uncertainty/cv_lognormal_2026/`. Full repeated GAM/RF refitting requires the external model artifacts and approved inputs documented there; do not confuse these products with the superseded seed-123 normal-draw experiment, which is not included.
 
-These pathways do not regenerate raw SST, recruitment realizations, fitted models, or prediction intervals.
+Archived-output pathways do not regenerate raw SST or refit models; fresh recruitment sampling is a separate, external-input-dependent operation. Rendering Figure 4 from archived values is not fresh predictive uncertainty estimation.
+
+## DCPP Table 2
+
+    python scripts/audit_table2_and_ensemble_metrics.py --output-dir <isolated-directory>
+
+The five archived member-level prediction CSVs and the approved external observed recruitment input are required. This recomputes evaluation metrics, not raw SST preprocessing or fresh forecasts. See [DCPP evaluation reproduction](DCPP_EVALUATION_REPRODUCTION.md).
 
 ## Table S3
 

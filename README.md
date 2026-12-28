@@ -1,9 +1,16 @@
-## Manuscript citation
-Wang, H.-Y., Tseng, W.-L., Sheu, J.-W., & Wang, Y.-C. (2026). *Trans-basin teleconnections regulate variability in Pacific bluefin tuna recruitment*. Manuscript submitted to *Ecological Informatics*.
+# Trans-basin teleconnections regulate variability in Pacific bluefin tuna recruitment
+
+## Publication citation
+
+Wang, H.-Y., Tseng, W.-L., Sheu, J.-W., & Wang, Y.-C. (2027). Trans-basin teleconnections regulate variability in Pacific bluefin tuna recruitment. *Ecological Informatics, 101*, 104225. https://doi.org/10.1016/j.ecoinf.2026.104225
+
+[Published article](https://www.sciencedirect.com/science/article/pii/S1574954126006369) (February 2027 issue; open access).
+
+**Frozen analysis:** [`2db8de9fce66db3154ec743cf86b75adeda210a6`](https://github.com/YC-Wang/Wang-2026-PBF-Recruitment-Teleconnections/tree/2db8de9fce66db3154ec743cf86b75adeda210a6). See [publication archive record](docs/PUBLICATION_ARCHIVE.md) for scope and verification boundaries.
 
 ## About this repository
 
-This repository provides the reproducibility materials supporting **Wang et al. (2026)**, including observational SVD analysis, GAM/RF recruitment predictions, recruitment uncertainty experiments, and retrospective DCPP evaluation.
+This repository provides the reproducibility materials supporting **Wang et al. (2027)**, including observational SVD analysis, GAM/RF recruitment predictions, recruitment uncertainty experiments, and retrospective DCPP evaluation.
 
 Some upstream datasets and model artifacts are not redistributed. See `docs/DATA_AVAILABILITY.md` for details.
 
@@ -40,10 +47,9 @@ Read [docs/REPRODUCE.md](docs/REPRODUCE.md) before running workflows.
     python scripts/verify_observational_inputs.py --include-tracked
     python scripts/verify_table1_svd_rows.py
     python scripts/evaluate_observational_portable.py --output-dir <isolated-directory>
-    python scripts/reconstruct_recruitment_cv_lognormal.py
     python scripts/recalculate_table_s3b.py --output-dir <isolated-directory>
 
-Use isolated output directories and never overwrite archived references.
+Use isolated output directories and never overwrite archived references. Scripts with fixed output paths (including recruitment resampling and archived figure rendering) must be run only in a disposable checkout; see the reproduction guide.
 
 ## Figures and tables
 
@@ -51,7 +57,7 @@ See [results/observational/README.md](results/observational/README.md) for obser
 
 Table 2 reproduction from archived member-level DCPP predictions is documented in [docs/DCPP_EVALUATION_REPRODUCTION.md](docs/DCPP_EVALUATION_REPRODUCTION.md).
 
-The derived DCPP predictors are attributed to the CMIP6 Decadal Climate Prediction Project (DCPP); see the [official CMIP6 DCPP page](https://www.wcrp-climate.org/dcpp). Dataset-specific source identifiers and current per-model license records are not independently verified in this archive; see [data availability](docs/DATA_AVAILABILITY.md) for the limitation.
+The derived DCPP predictors are attributed to the CMIP6 Decadal Climate Prediction Project (DCPP); see the [official CMIP6 DCPP page](https://www.wcrp-esmo.org/projects-and-panels/dcpp/dcpp-cmip6). Dataset-specific source identifiers and current per-model license records are not independently verified in this archive; see [data availability](docs/DATA_AVAILABILITY.md) for the limitation.
 
 ## Data availability
 
@@ -59,4 +65,4 @@ Archived derived predictors and reference outputs are included where permitted. 
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE). Third-party data retain their original terms. Repository DOI and final manuscript citation should be added when available.
+See [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE). Third-party data retain their original terms. The article DOI above identifies the published paper, not the software archive. A separate software DOI has not been assigned.
