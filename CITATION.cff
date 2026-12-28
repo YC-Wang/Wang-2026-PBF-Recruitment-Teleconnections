@@ -1,10 +1,33 @@
 cff-version: 1.2.0
-title: Pacific bluefin tuna recruitment prediction
-message: Please cite the associated manuscript and this repository when using the code.
+title: "Pacific bluefin tuna recruitment prediction: reproducibility materials"
+message: "Please cite the associated published article when using these materials."
 type: software
 authors:
-  - family-names: Research team
-    given-names: Pacific bluefin tuna
-version: 0.1.0
+  - family-names: Wang
+    given-names: Hui-Yu
+  - family-names: Tseng
+    given-names: Wan-Ling
+  - family-names: Sheu
+    given-names: Je-Wei
+  - family-names: Wang
+    given-names: Yi-Chi
+repository-code: https://github.com/YC-Wang/Wang-2026-PBF-Recruitment-Teleconnections
 license: CC-BY-4.0
-repository-code: https://github.com/REPLACE_WITH_REPOSITORY_URL
+version: 1.0.0
+preferred-citation:
+  type: article
+  title: "Trans-basin teleconnections regulate variability in Pacific bluefin tuna recruitment"
+  authors:
+    - family-names: Wang
+      given-names: Hui-Yu
+    - family-names: Tseng
+      given-names: Wan-Ling
+    - family-names: Sheu
+      given-names: Je-Wei
+    - family-names: Wang
+      given-names: Yi-Chi
+  journal: Ecological Informatics
+  volume: 101
+  year: 2027
+  month: 2
+  doi: 10.1016/j.ecoinf.2026.104225
